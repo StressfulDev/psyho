@@ -22,22 +22,14 @@ const About = () => {
       id="about"
       className="about"
       aria-label="Информация о психологе и семейном психологе Полине Малышевой"
-      itemScope
-      itemType="https://schema.org/Person"
     >
-
-      <meta itemProp="name" content="Полина Малышева" />
-      <meta itemProp="jobTitle" content="Клинический психолог, семейный психолог онлайн" />
-      <meta itemProp="url" content="https://psypolinam.ru" />
-      <meta itemProp="hasOccupation" content="Психолог-консультант, клинический психолог, семейный психолог" />
-      <meta itemProp="knowsLanguage" content="Русский" />
 
       <div className="about-block">
         <CircleBg className="about-bg-img" aria-hidden="true"/>
         <h2 className="about-header">
           Обо мне
         </h2>
-        <p className="about-descr" itemProp="description">
+        <p className="about-descr">
           {"Доброго времени суток! Меня зовут Полина, мне 31 год и я практикующий клинический психолог и семейный психолог."}
           <br/>
           {"Помогаю навести порядок в мыслях, прожить сложные чувства и выстроить жизнь, в которой вам по-настоящему хорошо и комфортно."}
@@ -48,7 +40,7 @@ const About = () => {
         </p>
         <div className="about-descr">
           Мои принципы в работе:
-          <ul className="about-descr__list" itemProp="knowsAbout">
+          <ul className="about-descr__list">
             <li>
               🫂 Эмпатия (человеку нужен человек)
             </li>
@@ -80,7 +72,7 @@ const About = () => {
           style={{ marginTop: "-20px" }}
           isOpen={openSections.education}
         >
-          <ul className="about-descr__list" itemProp="knowsAbout">
+          <ul className="about-descr__list">
             <li>
               🎓 СПбГУ — специалитет
             </li>
@@ -107,7 +99,7 @@ const About = () => {
           onToggle={() => toggleSection("principles")}
           hasIcon
         >
-          <ul className="about-descr__list" itemProp="knowsAbout">
+          <ul className="about-descr__list">
             <li>
               ⚡️ Эмоциональные трудности
             </li>
@@ -127,7 +119,7 @@ const About = () => {
               ▫️ эмоциональные кризисы
             </li>
           </ul>
-          <ul className="about-descr__list" itemProp="knowsAbout">
+          <ul className="about-descr__list">
             <li>
               💔 Отношения
             </li>
@@ -141,7 +133,7 @@ const About = () => {
               ▫️ выстраивание гармоничных отношений
             </li>
           </ul>
-          <ul className="about-descr__list" itemProp="knowsAbout">
+          <ul className="about-descr__list">
             <li>
               💫 Самооценка и личностное развитие
             </li>
@@ -158,7 +150,7 @@ const About = () => {
               ▫️ поиск опоры на себя
             </li>
           </ul>
-          <ul className="about-descr__list" itemProp="knowsAbout">
+          <ul className="about-descr__list">
             <li>
               🫂 Поддержка в сложных ситуациях
             </li>
@@ -175,7 +167,7 @@ const About = () => {
               ▫️ резкие изменения в жизни
             </li>
           </ul>
-          <ul className="about-descr__list" itemProp="knowsAbout">
+          <ul className="about-descr__list">
             <li>
               💪 Работа с целями и мотивацией
             </li>
@@ -195,8 +187,9 @@ const About = () => {
         src={aboutImg}
         alt="Семейный психолог Полина Малышева на онлайн-консультации"
         className="about-img"
+        width="3808"
+        height="5712"
         loading="lazy"
-        itemProp="image"
       />
     </section>
   )

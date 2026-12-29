@@ -57,6 +57,7 @@
 }
 
 .hero-polina-bg {
+  height: auto;
   max-width: 850px;
   max-height: 1250px;
   width: 100%;

@@ -8,7 +8,6 @@ import {ReactComponent as BackgroundSmallImg} from "../../assets/svg/background_
 import "./Reviews.css";
 import "swiper/css";
 import "swiper/css/navigation";
-import {Helmet} from "react-helmet-async";
 
 const chunkArray = (arr, chunkSize) => {
   const chunks = [];
@@ -37,31 +36,11 @@ const Reviews = () => {
   return (
     <section id="reviews" className="reviews">
 
-      <Helmet>
-        <script type="application/ld+json">
-          {JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "LocalBusiness",
-            "name": "Полина Малышева — психолог и семейный психолог онлайн",
-            "url": "https://psypolinam.ru",
-            "aggregateRating": {
-              "@type": "AggregateRating",
-              "ratingValue": "5",
-              "bestRating": "5",
-              "worstRating": "1",
-              "reviewCount": String(reviewsList.length)
-            }
-          })}
-        </script>
-      </Helmet>
-
-      <meta itemProp="name" content="Отзывы клиентов о психологе Полине Малышевой" />
-      <meta itemProp="url" content="https://psypolinam.ru#reviews" />
-
       <CircleBg className="reviews-bg-img" aria-hidden="true"/>
-      <h2 className="reviews-header" itemProp="headline">Отзывы</h2>
+      <h2 className="reviews-header">Отзывы</h2>
       <div className="reviews-slider-container">
         <Swiper
+          key={chunkSize()}
           modules={[Navigation, Autoplay]}
           navigation
           autoplay={isAutoplaying ? {delay: 3000, disableOnInteraction: false} : false}

@@ -23,15 +23,8 @@ const Footer = () => {
     <footer
       id="footer"
       className="footer"
-      itemScope
-      itemType="https://schema.org/Organization"
       aria-label="Контактная информация психолога и семейного психолога Полины Малышевой"
     >
-      <meta itemProp="name" content="Полина Малышева — психолог и семейный психолог онлайн" />
-      <meta itemProp="url" content="https://psypolinam.ru" />
-      <meta itemProp="address" content="Россия, Санкт-Петербург" />
-      <meta itemProp="founder" content="Полина Малышева" />
-      <meta itemProp="description" content="Онлайн-консультации психолога и семейного психолога: индивидуальные встречи и семейная терапия" />
 
       <div className="footer-header__container">
         <h2 className="footer-header">
@@ -52,7 +45,6 @@ const Footer = () => {
                 href="mailto:info@psypolinam.ru"
                 target="_blank"
                 rel="noopener noreferrer"
-                itemProp="email"
                 title="Написать письмо психологу Полине Малышевой"
                 aria-label="Написать письмо психологу Полине Малышевой на почту info@psypolinam.ru"
               >
@@ -63,7 +55,6 @@ const Footer = () => {
               <PhoneIcon/>
               <a
                 href="tel:+79110372311"
-                itemProp="telephone"
                 title="Позвонить психологу Полине Малышевой"
                 aria-label="Позвонить психологу Полине Малышевой по номеру +7 (911) 037-23-11"
               >
@@ -76,7 +67,6 @@ const Footer = () => {
                 href="https://t.me/polinagordi"
                 target="_blank"
                 rel="noopener noreferrer"
-                itemProp="sameAs"
                 aria-label="Открыть Telegram для связи с психологом Полиной Малышевой"
                 title="Связаться в Telegram"
               >
@@ -89,7 +79,6 @@ const Footer = () => {
                 href="https://wa.me/79110372311"
                 target="_blank"
                 rel="noopener noreferrer"
-                itemProp="sameAs"
                 aria-label="Открыть WhatsApp для связи с психологом Полиной Малышевой"
                 title="Связаться в WhatsApp"
               >
@@ -113,7 +102,6 @@ const Footer = () => {
               src={img}
               alt="Логотип психолога Полины Малышевой"
               className="footer-logo"
-              itemProp="logo"
               loading="lazy"
             />
           </a>

@@ -7,7 +7,7 @@ import Reviews from "../Reviews/Reviews";
 import Footer from "../../Layout/Footer/Footer";
 import {useState} from "react";
 import {Helmet} from "react-helmet-async";
-import {SEO_DEFAULT, SITE_NAME, SITE_URL} from "../../config/seo";
+import {structuredData, SEO_DEFAULT, SITE_NAME, SITE_URL} from "../../config/seo";
 
 const Home = () => {
   const [isBurgerMenuOpen, setIsBurgerMenuOpen] = useState(false);
@@ -17,12 +17,9 @@ const Home = () => {
       <Helmet>
         <html lang="ru" />
         <title>{SEO_DEFAULT.title}</title>
-        <meta name="title" content={SEO_DEFAULT.title} />
         <meta name="description" content={SEO_DEFAULT.description} />
-        <meta name="keywords" content={SEO_DEFAULT.keywords} />
         <meta name="author" content={SEO_DEFAULT.author} />
         <meta name="robots" content={SEO_DEFAULT.robots} />
-        <meta name="googlebot" content={SEO_DEFAULT.robots} />
         <meta name="theme-color" content={SEO_DEFAULT.themeColor} />
 
         <meta property="og:type" content="website" />
@@ -45,8 +42,7 @@ const Home = () => {
         <meta name="twitter:image:alt" content={SEO_DEFAULT.ogImageAlt} />
 
         <link rel="canonical" href={`${SITE_URL}/`} />
-        <link rel="alternate" hrefLang="ru" href={`${SITE_URL}/`} />
-        <link rel="alternate" hrefLang="x-default" href={`${SITE_URL}/`} />
+        <script type="application/ld+json">{JSON.stringify(structuredData).replace(/</g, "\\u003c")}</script>
       </Helmet>
 
       <Header isBurgerMenuOpen={isBurgerMenuOpen} setIsBurgerMenuOpen={setIsBurgerMenuOpen}/>

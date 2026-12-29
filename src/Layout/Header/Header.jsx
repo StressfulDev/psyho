@@ -1,4 +1,4 @@
-import {useState} from "react";
+import {useEffect, useState} from "react";
 import {useIsMobile} from "../../hooks/useIsMobile";
 import {linksList} from "./utils/headerLinksList";
 import {scrollByClick} from "../../utils/scrollByClick";
@@ -9,6 +9,14 @@ import img from "../../assets/img/logo.webp";
 import "./Header.css";
 
 const Header = ({isBurgerMenuOpen, setIsBurgerMenuOpen}) => {
+  const [hash, setHash] = useState("");
+  useEffect(() => {
+    const updateHash = () => setHash(window.location.hash);
+    updateHash();
+    window.addEventListener("hashchange", updateHash);
+    return () => window.removeEventListener("hashchange", updateHash);
+  }, []);
+
   const [isPulsing, setIsPulsing] = useState(false);
 
   const isMobile = useIsMobile(); // по умолчанию 650px
@@ -29,7 +37,7 @@ const Header = ({isBurgerMenuOpen, setIsBurgerMenuOpen}) => {
         href={`#${id}`}
         onClick={(e) => scrollByClick(id, undefined, e)}
         className="header-list-item"
-        aria-current={window.location.hash === `#${id}` ? "page" : undefined}
+        aria-current={hash === `#${id}` ? "page" : undefined}
       >
         {value}
       </a>
@@ -40,16 +48,10 @@ const Header = ({isBurgerMenuOpen, setIsBurgerMenuOpen}) => {
     <header
       className="header"
       role="banner"
-      itemScope
-      itemType="https://schema.org/Organization"
     >
-      <meta itemProp="name" content="Полина Малышева — психолог и семейный психолог онлайн" />
-      <meta itemProp="description" content="Онлайн-консультации психолога и семейного психолога" />
-      <meta itemProp="url" content="https://psypolinam.ru" />
       <a
         href="/"
         onClick={handleLogoClick}
-        itemProp="url"
         aria-label="Главная страница сайта психолога и семейного психолога Полины Малышевой"
       >
         <img
@@ -57,7 +59,6 @@ const Header = ({isBurgerMenuOpen, setIsBurgerMenuOpen}) => {
           alt="Логотип психолога и семейного психолога Полины Малышевой"
           className={`header-logo ${isPulsing ? 'pulse' : ''}`}
           onClick={handleLogoClick}
-          itemProp="logo"
           width="100"
           height="100"
         />
@@ -65,9 +66,6 @@ const Header = ({isBurgerMenuOpen, setIsBurgerMenuOpen}) => {
       {!isMobile && (
         <nav
           aria-label="Основная навигация по разделам сайта"
-          itemProp="hasPart"
-          itemScope
-          itemType="https://schema.org/SiteNavigationElement"
         >
           <ul className="header-list">
             {renderHeaderLinks()}

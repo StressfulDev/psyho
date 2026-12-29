@@ -8,7 +8,7 @@ import "./index.css";
 import Home from "./pages/Home/Home";
 import Layout from "./Layout/Layout";
 
-const root = ReactDOM.createRoot(document.getElementById('root'));
+const container = document.getElementById('root');
 
 const router = createBrowserRouter([
   {
@@ -17,10 +17,16 @@ const router = createBrowserRouter([
   },
 ]);
 
-root.render(
+const app = (
   <React.StrictMode>
     <HelmetProvider>
       <RouterProvider router={router}/>
     </HelmetProvider>
   </React.StrictMode>
 );
+
+if (container.hasChildNodes()) {
+  ReactDOM.hydrateRoot(container, app);
+} else {
+  ReactDOM.createRoot(container).render(app);
+}

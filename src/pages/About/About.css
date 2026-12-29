@@ -17,6 +17,7 @@
 }
 
 .about-img {
+  height: auto;
   align-self: center;
   max-width: 500px;
   width: 100%;
